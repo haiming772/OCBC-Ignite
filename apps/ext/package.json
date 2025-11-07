@@ -1,0 +1,17 @@
+{
+  "name": "ext",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "clean": "rimraf dist",
+    "copy:manifest": "node scripts/postbuild.mjs",
+    "dev": "pnpm copy:manifest && tsup --watch",
+    "build": "pnpm clean && tsup"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.260",
+    "rimraf": "^5.0.5",
+    "tsup": "^7.2.0",
+    "typescript": "^5.4.0"
+  }
+}

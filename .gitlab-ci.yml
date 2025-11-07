@@ -1,0 +1,61 @@
+image: node:18
+
+stages:
+  - install
+  - test
+  - build
+  - deploy
+
+variables:
+  PLAYWRIGHT_BROWSERS_PATH: cache
+
+cache:
+  paths:
+    - .pnpm-store
+    - node_modules
+
+install:
+  stage: install
+  script:
+    - corepack enable
+    - pnpm install
+
+Test:
+  stage: test
+  needs:
+    - install
+  script:
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm test:e2e
+
+build:
+  stage: build
+  needs:
+    - Test
+  script:
+    - corepack enable
+    - pnpm install --frozen-lockfile
+    - pnpm --filter web build
+    - pnpm --filter web export
+    - pnpm --filter ext build
+    - pnpm --filter api build
+    - mkdir -p public
+    - cp -r apps/web/out/. public/
+    - mkdir -p public/extension
+    - cp -r apps/ext/dist/. public/extension
+  artifacts:
+    paths:
+      - public
+
+pages:
+  stage: deploy
+  needs:
+    - build
+  script:
+    - echo "Publishing AccessPilot demo assets"
+  artifacts:
+    paths:
+      - public
+  only:
+    - main

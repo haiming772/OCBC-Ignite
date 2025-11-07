@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+out/
+src/.next/
+.env
+.env.*
+.pnpm-store/
+coverage/
+playwright-report/
+test-results/
+tmp/
+.DS_Store
+Thumbs.db
+
